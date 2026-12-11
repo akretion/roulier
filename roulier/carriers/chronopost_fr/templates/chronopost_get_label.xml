@@ -45,7 +45,9 @@
     <recipientEmail>{{ to_address.email }}</recipientEmail>
     <recipientMobilePhone>{{ to_address.mobile }}</recipientMobilePhone>
     <recipientName>{{ to_address.company or to_address.name }}</recipientName>
-    <recipientName2>{{ to_address.company and to_address.name or to_address.name }}</recipientName2>
+     {% if to_address.company and to_address.name %}
+    <recipientName2>{{ to_address.name }}</recipientName2>
+     {% endif %}
     <recipientPhone>{{ to_address.phone }}</recipientPhone>
     <recipientPreAlert>{{ to_address.preAlert }}</recipientPreAlert>
     <recipientZipCode>{{ to_address.zip }}</recipientZipCode>
